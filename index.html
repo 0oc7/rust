@@ -1,0 +1,800 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="نظام متقدم للكشف عن الصدأ في الحديد باستخدام الذكاء الاصطناعي">
+    <meta name="keywords" content="rust detection, metal analysis, AI, corrosion detection, maintenance">
+    <meta name="author" content="Rust Detector System">
+    <title>Rust Detector - AI-Powered Rust Detection System</title>
+    <!-- Optimized CSS - Single file for better performance -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loader"></div>
+            <h2>Loading System...</h2>
+            <p>Please Wait</p>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span class="brand-text">Rust Detector</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#home" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a href="#analysis" class="nav-link" data-page="analysis"><i class="fas fa-microscope"></i> Analysis</a></li>
+                    <li class="nav-item"><a href="#history" class="nav-link" data-page="history"><i class="fas fa-history"></i> History</a></li>
+                    <li class="nav-item"><a href="#statistics" class="nav-link" data-page="statistics"><i class="fas fa-chart-bar"></i> Statistics</a></li>
+                    <li class="nav-item"><a href="#reports" class="nav-link" data-page="reports"><i class="fas fa-file-alt"></i> Reports</a></li>
+                    <li class="nav-item"><a href="#equipment" class="nav-link" data-page="equipment"><i class="fas fa-cogs"></i> Equipment</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link" data-page="about"><i class="fas fa-info-circle"></i> About</a></li>
+                </ul>
+            </div>
+            <div class="nav-actions">
+                <!-- Theme Toggle Button -->
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <!-- Notification Bell -->
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationBadge">0</span>
+                </button>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h3><i class="fas fa-bell"></i> Notifications</h3>
+            <button class="close-notifications" id="closeNotifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <div class="notification-empty">
+                <i class="fas fa-inbox"></i>
+                <p>No notifications</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+            <canvas id="particlesCanvas" class="particles-canvas"></canvas>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line">Intelligent Rust</span>
+                    <span class="title-line gradient-text">Detection System</span>
+                </h1>
+                <p class="hero-description">
+                    تقنية متقدمة للكشف عن الصدأ وتحليل نسبته باستخدام الذكاء الاصطناعي
+                    <br>
+                    احصل على تقييم دقيق وتوصيات فورية لصيانة المعادن
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-large" onclick="pageNavigator.navigateTo('analysis')">
+                        <i class="fas fa-upload"></i>
+                        Start Analysis Now
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="pageNavigator.navigateTo('about')">
+                        <i class="fas fa-play-circle"></i>
+                        How It Works
+                    </button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3 id="totalAnalysisCount">0</h3>
+                    <p>Total Analysis</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-percent"></i>
+                    <h3 id="averageAccuracy">98.5%</h3>
+                    <p>System Accuracy</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>&lt;2s</h3>
+                    <p>Analysis Speed</p>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">System Features</h2>
+                <p class="section-subtitle">تقنيات متطورة لخدمتك</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="feature-title">Advanced AI</h3>
+                    <p class="feature-description">خوارزميات تعلم عميق لتحليل دقيق ومتقدم للصور</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3 class="feature-title">Live Capture</h3>
+                    <p class="feature-description">التقط الصور مباشرة من كاميرا الهاتف</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">Ultra Speed</h3>
+                    <p class="feature-description">نتائج فورية خلال ثوانٍ معدودة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Comprehensive Analysis</h3>
+                    <p class="feature-description">تقارير مفصلة مع رسوم بيانية وتوصيات</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">High Accuracy</h3>
+                    <p class="feature-description">نسبة دقة تتجاوز 98% في الكشف عن الصدأ</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3 class="feature-title">Complete History</h3>
+                    <p class="feature-description">حفظ جميع التحليلات السابقة للمراجعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analysis Section -->
+    <section id="analysis" class="analysis-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Image Analysis</h2>
+                <p class="section-subtitle">التقط صورة مباشرة أو قم برفع صورة موجودة</p>
+            </div>
+            
+            <div class="analysis-container">
+                <!-- Upload/Camera Area -->
+                <div class="upload-section">
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <h3>Choose Image Input Method</h3>
+                            <p>يمكنك التقاط صورة مباشرة أو رفع صورة من جهازك</p>
+                            
+                            <div class="upload-buttons">
+                                <button class="btn btn-primary btn-camera">
+                                    <i class="fas fa-camera"></i>
+                                    Capture Photo
+                                </button>
+                                <button class="btn btn-secondary" onclick="document.getElementById('imageInput').click()">
+                                    <i class="fas fa-folder-open"></i>
+                                    Upload Image
+                                </button>
+                            </div>
+                            
+                            <p class="file-size-info">Supported Formats: JPG, PNG, GIF, BMP, WEBP | Max Size: 16 MB</p>
+                        </div>
+                    </div>
+
+                    <!-- Camera Modal -->
+                    <div class="camera-modal" id="cameraModal">
+                        <div class="camera-container">
+                            <div class="camera-header">
+                                <h3><i class="fas fa-camera"></i> Camera</h3>
+                                <button class="btn-close" id="closeCameraBtn">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="camera-view">
+                                <video id="cameraVideo" autoplay playsinline></video>
+                                <canvas id="cameraCanvas" style="display: none;"></canvas>
+                                
+                                <div class="camera-overlay">
+                                    <div class="focus-frame"></div>
+                                    <div class="camera-tips">
+                                        <p><i class="fas fa-lightbulb"></i> تأكد من وضوح الإضاءة</p>
+                                        <p><i class="fas fa-hand-paper"></i> ثبت الجهاز جيداً</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="camera-controls">
+                                <button class="btn btn-outline" id="switchCameraBtn">
+                                    <i class="fas fa-sync-alt"></i>
+                                    Switch Camera
+                                </button>
+                                <button class="btn btn-success btn-capture" id="captureBtn">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                                <button class="btn btn-outline" id="flashBtn">
+                                    <i class="fas fa-bolt"></i>
+                                    Flash
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-preview" id="imagePreview">
+                        <div class="preview-header">
+                            <h4>Image Preview</h4>
+                            <div class="preview-actions">
+                                <button class="btn-icon" onclick="retakePhoto()" title="Retake">
+                                    <i class="fas fa-redo"></i>
+                                </button>
+                                <button class="btn-icon" onclick="clearImage()" title="Clear">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <img id="previewImg" src="" alt="Preview">
+                        <div class="image-info">
+                            <span id="imageName"></span>
+                            <span id="imageSize"></span>
+                        </div>
+                        <div class="preview-actions" style="margin-top: 15px; display: flex; gap: 10px; justify-content: center;">
+                            <button class="btn btn-secondary" onclick="closeCamera()" title="Close Camera">
+                                <i class="fas fa-times"></i> Close Camera
+                            </button>
+                            <button class="btn btn-success btn-large" id="analyzeBtn">
+                                <i class="fas fa-microscope"></i> Start Analysis
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Area -->
+                <div class="results-section" id="resultsSection">
+                    <div class="results-header">
+                        <h3><i class="fas fa-chart-pie"></i> Analysis Results</h3>
+                        <button class="btn btn-outline" onclick="downloadReport()">
+                            <i class="fas fa-download"></i>
+                            Download Report
+                        </button>
+                    </div>
+                    
+                    <div class="results-content">
+                        <!-- Main Result Card -->
+                        <div class="result-card main-result">
+                            <div class="rust-meter">
+                                <svg class="circular-progress" viewBox="0 0 200 200">
+                                    <circle class="progress-bg" cx="100" cy="100" r="85"></circle>
+                                    <circle class="progress-bar" cx="100" cy="100" r="85" id="progressCircle"></circle>
+                                </svg>
+                                <div class="meter-content">
+                                    <h2 id="rustPercentage">0%</h2>
+                                    <p>Rust Percentage</p>
+                                </div>
+                            </div>
+                            <div class="severity-badge" id="severityBadge">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span id="severityText">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Details Grid -->
+                        <div class="details-grid">
+                            <div class="detail-card">
+                                <i class="fas fa-image"></i>
+                                <h4>Total Pixels</h4>
+                                <p id="totalPixels">-</p>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-droplet"></i>
+                                <h4>Rust Pixels</h4>
+                                <p id="rustPixels">-</p>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-location-dot"></i>
+                                <h4>Rust Areas</h4>
+                                <p id="rustAreas">-</p>
+                            </div>
+                            <div class="detail-card">
+                                <i class="fas fa-clock"></i>
+                                <h4>Analysis Time</h4>
+                                <p id="analysisTime">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Comparison Images -->
+                        <div class="comparison-container">
+                            <div class="comparison-item">
+                                <h4>Original Image</h4>
+                                <img id="originalImage" src="" alt="Original">
+                            </div>
+                            <div class="comparison-item">
+                                <h4>Analysis Result</h4>
+                                <img id="resultImage" src="" alt="Result">
+                            </div>
+                        </div>
+
+                        <!-- Recommendation Card -->
+                        <div class="recommendation-card">
+                            <div class="recommendation-header">
+                                <i class="fas fa-clipboard-check"></i>
+                                <h4>Recommendations</h4>
+                            </div>
+                            <p id="recommendationText">-</p>
+                        </div>
+
+                        <!-- Distribution Chart -->
+                        <div class="distribution-card">
+                            <h4><i class="fas fa-map"></i> Rust Distribution</h4>
+                            <div class="distribution-grid">
+                                <div class="distribution-item">
+                                    <span>Top Left</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" id="topLeftBar"></div>
+                                        <span id="topLeftPercent">0%</span>
+                                    </div>
+                                </div>
+                                <div class="distribution-item">
+                                    <span>Top Right</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" id="topRightBar"></div>
+                                        <span id="topRightPercent">0%</span>
+                                    </div>
+                                </div>
+                                <div class="distribution-item">
+                                    <span>Bottom Left</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" id="bottomLeftBar"></div>
+                                        <span id="bottomLeftPercent">0%</span>
+                                    </div>
+                                </div>
+                                <div class="distribution-item">
+                                    <span>Bottom Right</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" id="bottomRightBar"></div>
+                                        <span id="bottomRightPercent">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="history-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Analysis History</h2>
+                <p class="section-subtitle">جميع التحليلات السابقة</p>
+                <button class="btn btn-outline" onclick="exportHistory()">
+                    <i class="fas fa-file-export"></i>
+                    Export History
+                </button>
+            </div>
+            
+            <div class="history-filters">
+                <div class="filter-group">
+                    <label>Sort:</label>
+                    <select id="sortFilter" onchange="sortHistory(this.value)">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="highest">Highest Percentage</option>
+                        <option value="lowest">Lowest Percentage</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Severity Level:</label>
+                    <select id="severityFilter" onchange="filterBySeverity(this.value)">
+                        <option value="all">All</option>
+                        <option value="minimal">Minimal</option>
+                        <option value="low">Low</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="high">High</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search..." onkeyup="filterHistory(this.value)">
+                </div>
+            </div>
+            
+            <div class="history-grid" id="historyGrid">
+                <div class="no-data">
+                    <i class="fas fa-inbox"></i>
+                    <p>No Previous Analysis</p>
+                    <button class="btn btn-primary" onclick="pageNavigator.navigateTo('analysis')">
+                        <i class="fas fa-plus"></i>
+                        Start New Analysis
+                    </button>
+                </div>
+            </div>
+            
+            <div class="pagination" id="pagination">
+                <button class="btn btn-outline" onclick="previousPage()" id="prevBtn">
+                    <i class="fas fa-chevron-right"></i>
+                    Previous
+                </button>
+                <span id="pageInfo">Page 1 of 1</span>
+                <button class="btn btn-outline" onclick="nextPage()" id="nextBtn">
+                    Next
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="statistics" class="statistics-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Statistics</h2>
+                <p class="section-subtitle">تحليل شامل للبيانات</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3 id="totalCount">0</h3>
+                    <p>Total Analysis</p>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-percentage"></i>
+                    <h3 id="avgRust">0%</h3>
+                    <p>Average Rust Percentage</p>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-arrow-up"></i>
+                    <h3 id="maxRust">0%</h3>
+                    <p>Highest Percentage</p>
+                </div>
+                <div class="stat-box">
+                    <i class="fas fa-arrow-down"></i>
+                    <h3 id="minRust">0%</h3>
+                    <p>Lowest Percentage</p>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h4><i class="fas fa-chart-pie"></i> Severity Level Distribution</h4>
+                    <canvas id="severityChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4><i class="fas fa-chart-line"></i> Recent Analysis Trend</h4>
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About System</h2>
+                    <p class="about-description">
+                        Rust Detector هو حل متطور يستخدم تقنيات الذكاء الاصطناعي والتعلم العميق 
+                        لتحليل صور الحديد والمعادن والكشف عن نسبة الصدأ بدقة عالية.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Advanced Technology</h4>
+                                <p>خوارزميات تعلم آلي حديثة</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Easy to Use</h4>
+                                <p>واجهة بسيطة وسهلة</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Instant Results</h4>
+                                <p>تحليل سريع ودقيق</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Comprehensive Reports</h4>
+                                <p>تفاصيل كاملة وتوصيات</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-decoration"></div>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cpath fill='%234f46e5' d='M200 50 L350 150 L350 250 L200 350 L50 250 L50 150 Z' opacity='0.1'/%3E%3Cpath fill='none' stroke='%234f46e5' stroke-width='2' d='M200 100 L300 150 L300 250 L200 300 L100 250 L100 150 Z'/%3E%3Ccircle cx='200' cy='200' r='50' fill='%234f46e5'/%3E%3C/svg%3E" alt="System">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports Section -->
+    <section id="reports" class="section reports-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-file-alt"></i>
+                    Analysis Reports
+                </h2>
+                <p class="section-subtitle">Generate and download comprehensive analysis reports</p>
+            </div>
+
+            <div class="reports-grid">
+                <!-- Report Generator Card -->
+                <div class="report-card">
+                    <div class="report-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>PDF Report</h3>
+                    <p>Generate detailed PDF report with charts and analysis</p>
+                    <div class="report-options">
+                        <label>
+                            <input type="checkbox" checked> Include Images
+                        </label>
+                        <label>
+                            <input type="checkbox" checked> Include Charts
+                        </label>
+                        <label>
+                            <input type="checkbox"> Include Recommendations
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" id="generatePDFReport">
+                        <i class="fas fa-download"></i> Generate PDF
+                    </button>
+                </div>
+
+                <!-- Excel Report Card -->
+                <div class="report-card">
+                    <div class="report-icon">
+                        <i class="fas fa-file-excel"></i>
+                    </div>
+                    <h3>Excel Report</h3>
+                    <p>Export analysis data to Excel spreadsheet</p>
+                    <div class="report-options">
+                        <label>
+                            <input type="checkbox" checked> All Records
+                        </label>
+                        <label>
+                            <input type="checkbox"> Date Range
+                        </label>
+                        <label>
+                            <input type="checkbox"> Summary Only
+                        </label>
+                    </div>
+                    <button class="btn btn-success" id="generateExcelReport">
+                        <i class="fas fa-download"></i> Export to Excel
+                    </button>
+                </div>
+
+                <!-- Summary Report Card -->
+                <div class="report-card">
+                    <div class="report-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Summary Report</h3>
+                    <p>Quick overview of all analyses and statistics</p>
+                    <div class="report-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="reportTotalAnalyses">0</span>
+                            <span class="stat-label">Total Analyses</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="reportAvgRust">0%</span>
+                            <span class="stat-label">Avg Rust</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-info" id="viewSummaryReport">
+                        <i class="fas fa-eye"></i> View Summary
+                    </button>
+                </div>
+            </div>
+
+            <!-- Report History -->
+            <div class="report-history">
+                <h3><i class="fas fa-history"></i> Recent Reports</h3>
+                <div class="report-history-list" id="reportHistoryList">
+                    <div class="empty-state">
+                        <i class="fas fa-folder-open"></i>
+                        <p>No reports generated yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment Section -->
+    <section id="equipment" class="section equipment-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-cogs"></i>
+                    Equipment Management
+                </h2>
+                <p class="section-subtitle">Track and manage equipment rust analysis</p>
+            </div>
+
+            <!-- Add Equipment Button -->
+            <div class="equipment-actions">
+                <button class="btn btn-primary" onclick="showAddEquipmentModal()">
+                    <i class="fas fa-plus"></i> Add Equipment
+                </button>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="equipmentSearch" placeholder="Search equipment..." onkeyup="filterEquipment()">
+                </div>
+            </div>
+
+            <!-- Equipment Grid -->
+            <div class="equipment-grid" id="equipmentGrid">
+                <!-- Sample Equipment Cards -->
+                <div class="equipment-card">
+                    <div class="equipment-status status-good">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="equipment-info">
+                        <h3>Bridge Support Beam A1</h3>
+                        <p class="equipment-id">ID: EQ-001</p>
+                        <p class="equipment-location"><i class="fas fa-map-marker-alt"></i> North Bridge Section</p>
+                    </div>
+                    <div class="equipment-stats">
+                        <div class="stat">
+                            <span class="stat-label">Last Check</span>
+                            <span class="stat-value">2 days ago</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Rust Level</span>
+                            <span class="stat-value">12%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Status</span>
+                            <span class="stat-value status-good">Good</span>
+                        </div>
+                    </div>
+                    <div class="equipment-actions-btn">
+                        <button class="btn btn-sm btn-primary" onclick="viewEquipmentDetails('EQ-001')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn btn-sm btn-secondary" onclick="analyzeEquipment('EQ-001')">
+                            <i class="fas fa-microscope"></i> Analyze
+                        </button>
+                    </div>
+                </div>
+
+                <div class="equipment-card">
+                    <div class="equipment-status status-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="equipment-info">
+                        <h3>Pipeline Section B3</h3>
+                        <p class="equipment-id">ID: EQ-002</p>
+                        <p class="equipment-location"><i class="fas fa-map-marker-alt"></i> Industrial Zone</p>
+                    </div>
+                    <div class="equipment-stats">
+                        <div class="stat">
+                            <span class="stat-label">Last Check</span>
+                            <span class="stat-value">5 days ago</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Rust Level</span>
+                            <span class="stat-value">35%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Status</span>
+                            <span class="stat-value status-warning">Warning</span>
+                        </div>
+                    </div>
+                    <div class="equipment-actions-btn">
+                        <button class="btn btn-sm btn-primary" onclick="viewEquipmentDetails('EQ-002')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn btn-sm btn-secondary" onclick="analyzeEquipment('EQ-002')">
+                            <i class="fas fa-microscope"></i> Analyze
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-shield-alt"></i> Rust Detector</h3>
+                    <p>حل متطور للكشف عن الصدأ باستخدام الذكاء الاصطناعي</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" data-page="home">Home</a></li>
+                        <li><a href="#analysis" data-page="analysis">Analysis</a></li>
+                        <li><a href="#history" data-page="history">History</a></li>
+                        <li><a href="#statistics" data-page="statistics">Statistics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> ad9002500@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> +20 1094422285</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mansoura, Egypt</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Rust Detector. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()" aria-label="Scroll to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/Chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

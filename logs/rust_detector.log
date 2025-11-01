@@ -1,0 +1,26 @@
+2025-11-01 22:12:36,642 INFO: Rust Detector startup [in D:\AI\project\app.py:76]
+2025-11-01 22:12:36,723 INFO: Database tables created successfully [in D:\AI\project\app.py:645]
+2025-11-01 22:12:46,933 ERROR: History endpoint error: (pymysql.err.OperationalError) (1054, "Unknown column 'analysis.file_hash' in 'field list'")
+[SQL: SELECT analysis.id AS analysis_id, analysis.filename AS analysis_filename, analysis.processed_filename AS analysis_processed_filename, analysis.rust_percentage AS analysis_rust_percentage, analysis.severity AS analysis_severity, analysis.recommendation AS analysis_recommendation, analysis.timestamp AS analysis_timestamp, analysis.total_pixels AS analysis_total_pixels, analysis.rust_pixels AS analysis_rust_pixels, analysis.rust_areas AS analysis_rust_areas, analysis.file_hash AS analysis_file_hash, analysis.is_deleted AS analysis_is_deleted 
+FROM analysis 
+WHERE analysis.is_deleted = false ORDER BY analysis.timestamp DESC 
+ LIMIT %(param_1)s, %(param_2)s]
+[parameters: {'param_1': 0, 'param_2': 50}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8) [in D:\AI\project\app.py:452]
+2025-11-01 22:13:32,921 ERROR: Analysis endpoint error: (pymysql.err.OperationalError) (1054, "Unknown column 'analysis.file_hash' in 'field list'")
+[SQL: SELECT analysis.id AS analysis_id, analysis.filename AS analysis_filename, analysis.processed_filename AS analysis_processed_filename, analysis.rust_percentage AS analysis_rust_percentage, analysis.severity AS analysis_severity, analysis.recommendation AS analysis_recommendation, analysis.timestamp AS analysis_timestamp, analysis.total_pixels AS analysis_total_pixels, analysis.rust_pixels AS analysis_rust_pixels, analysis.rust_areas AS analysis_rust_areas, analysis.file_hash AS analysis_file_hash, analysis.is_deleted AS analysis_is_deleted 
+FROM analysis 
+WHERE analysis.file_hash = %(file_hash_1)s AND analysis.is_deleted = false 
+ LIMIT %(param_1)s]
+[parameters: {'file_hash_1': 'cd49b38013093232757936da4dd9b9a91bd877f15a4b7d160a4c207437b87e3c', 'param_1': 1}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8) [in D:\AI\project\app.py:400]
+2025-11-01 22:13:34,435 ERROR: History endpoint error: (pymysql.err.OperationalError) (1054, "Unknown column 'analysis.file_hash' in 'field list'")
+[SQL: SELECT analysis.id AS analysis_id, analysis.filename AS analysis_filename, analysis.processed_filename AS analysis_processed_filename, analysis.rust_percentage AS analysis_rust_percentage, analysis.severity AS analysis_severity, analysis.recommendation AS analysis_recommendation, analysis.timestamp AS analysis_timestamp, analysis.total_pixels AS analysis_total_pixels, analysis.rust_pixels AS analysis_rust_pixels, analysis.rust_areas AS analysis_rust_areas, analysis.file_hash AS analysis_file_hash, analysis.is_deleted AS analysis_is_deleted 
+FROM analysis 
+WHERE analysis.is_deleted = false ORDER BY analysis.timestamp DESC 
+ LIMIT %(param_1)s, %(param_2)s]
+[parameters: {'param_1': 0, 'param_2': 50}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8) [in D:\AI\project\app.py:452]
+2025-11-01 22:14:20,279 INFO: Rust Detector startup [in D:\AI\project\app.py:76]
+2025-11-01 22:14:29,450 INFO: Rust Detector startup [in D:\AI\project\app.py:76]
+2025-11-01 22:14:29,516 INFO: Database tables created successfully [in D:\AI\project\app.py:645]
